@@ -3,9 +3,9 @@ import { useContext } from "react";
 import { useState } from "react";
 
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext();
 
-function AuthProvider({children}) {
+export function AuthProvider({children }) {
     const [user, setUser] = useState(() => {
         try { 
             const saved = localStorage.getItem("user");
@@ -35,4 +35,4 @@ return(
     </AuthContext.Provider>
 
 );
-}; export default AuthProvider;
+}; 
