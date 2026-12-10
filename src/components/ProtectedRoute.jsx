@@ -1,8 +1,8 @@
-import {Children, useContext} from "react";
+import { useContext} from "react";
 import { Navigate } from "react-router-dom";
-import { AuthProvider } from "../context/AuthContext";
+import { AuthContext } from "../context/AuthContext";
 
-const ProtectedRoute = ({allowedRoles, Children}) => {
+const ProtectedRoute = ({allowedRoles, children}) => {
     const {user} = useContext(AuthContext);
 
 
@@ -15,7 +15,7 @@ const ProtectedRoute = ({allowedRoles, Children}) => {
 
     }
 
-    return Children
+    return children
 
 
 }; export default ProtectedRoute;

@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { redirect, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { mockUsers } from "../data/mockdata";
+import { mockUsers } from "../data/mockData";
 
 
 const LoginPage =() => {
@@ -12,12 +12,12 @@ const LoginPage =() => {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [role, setRole] = useState("costumer");
+    const [role, setRole] = useState("customer");
     const [error, setError] = useState("");
 
     const redirectByRole = (userRole) => {
-        if (userRole === "costumer") {
-            navigate("/costumers/orders");
+        if (userRole === "customer") {
+            navigate("/customers/orders");
 
         } else if (userRole === "staff") {
             navigate("/staff/orders");
@@ -27,7 +27,7 @@ const LoginPage =() => {
         }
     };
 
-    const handlesubmit = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         setError("");
 
@@ -36,7 +36,7 @@ const LoginPage =() => {
             setError("please fill in the email and password");
             return;
         } 
-         if (isRegister || !fullName.trim()) {
+         if (isRegister && !fullName.trim()) {
             setError("please enter the full name");
             return;
         } 
@@ -49,7 +49,7 @@ const LoginPage =() => {
          if (isRegister) {
             const existing = mockUsers.find((u) => u.email === email.trim());
             if (existing) {
-            setError("please fill in the email and password");
+            setError("An account with this email alreaady exist");
             return;
             }
              const newUser = {
