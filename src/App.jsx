@@ -13,9 +13,7 @@ import DriverDeliveriesPage from "./components/DriverDeliveriesPage";
 // Temporary placeholders until we build each page
 const CustomerOrdersPage = () => <h2>Customer Orders & Tracking (Next)</h2>;
 const PlaceOrderPage = () => <h2>Customer Place New Order (Next)</h2>;
-const StaffOrdersPage = () => <h2>Staff Orders & Create (Next)</h2>;
-const StaffCustomersPage = () => <h2>Staff Customers & Reports (Next)</h2>;
-const DriverDeliveriesPage = () => <h2>Driver Assigned Deliveries (Next)</h2>;
+
 
 function App() {
 const [orders, setOrders] = useState(mockOrders);

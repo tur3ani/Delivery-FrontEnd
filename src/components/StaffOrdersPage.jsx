@@ -4,7 +4,7 @@ import { mockProducts } from "../data/mockData"
 
 const STATUSES = ["Pending", "Confirmed", "Preparing", "Shipped","Delivered", "Delayed"];
 
-const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
+const StaffOrdersPage = ({orders, setOrders, customers, drivers}) => {
     const [statusFilter, setStatusFilter] = useState("All");
 
     const [customerId, setCustomerId] = useState(customers[0]?.id || "");
@@ -30,7 +30,7 @@ const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
   };
 
   const handleAssignDriver = (orderId, newDriverId) => {
-    const driver = driver.find((d) => d.id === Number(newDriverId));
+    const driver = drivers.find((d) => d.id === Number(newDriverId));
     setOrders(
         orders.map((o) =>
         o.id === orderId
@@ -55,7 +55,7 @@ const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
     }
     try {
         const res = await fetch(
-            'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}'
+            `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}`
         );
 
         const data = await res.json();
@@ -79,7 +79,7 @@ const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
             const product = mockProducts.find((p) => p.id === Number(productId));
             const qty = Number(quantity);
 
-            if (!costumer || !product || qty < 1 || !address.trim()) {
+            if (!customer || !product || qty < 1 || !address.trim()) {
                 setError("Please fill in all order fields");
                 return;
 
@@ -107,7 +107,7 @@ const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
       ],
       totalAmount: qty * product.unitPrice,
             };
-        }
+        
 
         setOrders([newOrder, ...orders]);
         setAddress("");
@@ -252,7 +252,7 @@ const StaffOrdersPage = ({orders, setOrders, customer, drivers}) => {
     </div>
   );
 
-
+}
 export default StaffOrdersPage;
 
 
