@@ -9,10 +9,9 @@ import { mockOrders, mockUsers } from "./data/mockData";
 import StaffOrdersPage from "./components/StaffOrdersPage";
 import StaffCustomersPage from "./components/StaffCustomersPage";
 import DriverDeliveriesPage from "./components/DriverDeliveriesPage";
+import CustomerOrdersPage from "./components/CustomerOrdersPage";
+import PlaceOrderPage from "./components/PlaceOrderPage";
 
-// Temporary placeholders until we build each page
-const CustomerOrdersPage = () => <h2>Customer Orders & Tracking (Next)</h2>;
-const PlaceOrderPage = () => <h2>Customer Place New Order (Next)</h2>;
 
 
 function App() {
