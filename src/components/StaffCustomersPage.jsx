@@ -1,6 +1,6 @@
 import {useState} from "react"
 
-const StaffCustomerPage = ({customers,setCustomers, orders}) => {
+const StaffCustomersPage = ({customers,setCustomers, orders}) => {
     const [editingId, setEditingId] = useState(null);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
@@ -160,5 +160,5 @@ const StaffCustomerPage = ({customers,setCustomers, orders}) => {
 };
 
 
-export default StaffCustomerPage;
+export default StaffCustomersPage;
 
