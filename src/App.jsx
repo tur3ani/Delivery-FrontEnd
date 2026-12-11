@@ -6,6 +6,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./components/LoginPage";
 import NotFound from "./components/NotFound";
 import { mockOrders, mockUsers } from "./data/mockData";
+import StaffOrdersPage from "./components/StaffOrdersPage";
+import StaffCustomersPage from "./components/StaffCustomersPage";
+import DriverDeliveriesPage from "./components/DriverDeliveriesPage";
 
 // Temporary placeholders until we build each page
 const CustomerOrdersPage = () => <h2>Customer Orders & Tracking (Next)</h2>;
